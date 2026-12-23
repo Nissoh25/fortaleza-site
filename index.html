@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortaleza Christian Ministry</title>
+<meta name="claude:search" content="Bilingual (English and Spanish) multi-section one-page website for Ministerio Cristiano Fortaleza, a Christian church in Houston, Texas opening January 2. English is the default with a Spanish toggle. Includes hero, welcome, history, mission, beliefs, service times, first-visit guide, ministries, leadership, events, sermons, gallery, testimonies, giving, location map link, stay-connected and contact sections, with a sticky nav and scroll animations in navy and steel-blue. A polished modern church landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  screens: { xs: '475px' },
+  colors: {
+    navy:{DEFAULT:'#0f2747',deep:'#0a1b33',night:'#071227'},
+    steel:{DEFAULT:'#3f6ea5',soft:'#5b86b8',light:'#9ab6d8'},
+    paper:'#f6f8fb', sand:'#eef3f9',
+  },
+  fontFamily:{display:['Cinzel','serif'],serif:['"Cormorant Garamond"','serif'],sans:['Inter','system-ui','sans-serif']},
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth;}
+  html,body{max-width:100%;overflow-x:hidden;}
+  section[id]{scroll-margin-top:4.5rem;}
+  ::selection{background:#3f6ea5;color:#fff;}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  .hero-bg{background:
+    radial-gradient(900px 420px at 50% -140px, rgba(91,134,184,.45), transparent 60%),
+    radial-gradient(700px 500px at 85% 120%, rgba(63,110,165,.25), transparent 55%),
+    linear-gradient(180deg,#071227 0%, #0a1b33 45%, #0f2747 100%);}
+  .rays{position:absolute;left:50%;top:-6%;width:1100px;height:1100px;transform:translateX(-50%);pointer-events:none;
+    background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(154,182,216,.11) 0deg 1.6deg, transparent 1.6deg 13deg);
+    -webkit-mask:radial-gradient(circle at 50% 42%, #000 0%, rgba(0,0,0,.35) 38%, transparent 62%);
+    mask:radial-gradient(circle at 50% 42%, #000 0%, rgba(0,0,0,.35) 38%, transparent 62%);
+    animation:slowspin 90s linear infinite;}
+  @keyframes slowspin{to{transform:translateX(-50%) rotate(360deg);}}
+  .twinkle{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 75% 20%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 60% 65%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 35% 75%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 88% 55%,rgba(255,255,255,.4),transparent);}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(154,182,216,.5),transparent);}
+  .card-sheen{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));}
+  .nav-link{position:relative;}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:#9ab6d8;transition:width .25s;}
+  .nav-link:hover::after{width:100%;}
+  .badge-demo{font-size:.62rem;letter-spacing:.12em;}
+  .pulse-dot{animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(154,182,216,.6)}70%{box-shadow:0 0 0 12px rgba(154,182,216,0)}100%{box-shadow:0 0 0 0 rgba(154,182,216,0)}}
+  .lang-btn.active{background:#3f6ea5;color:#fff;}
+  .belief-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s ease;}
+  .belief:hover .belief-img{transform:scale(1.07);}
+  .hero-photo{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(7,18,39,.70),rgba(10,27,51,.80) 55%,rgba(15,39,71,.88)),url('img/hero.jpg');background-size:cover;background-position:center;}
+  .photo-fill{position:absolute;inset:0;background-size:cover;background-position:center;}
+  .nav-link.nav-active{color:#fff;}
+  .nav-link.nav-active::after{width:100%;}
+  #toTop{opacity:0;visibility:hidden;transition:opacity .25s, visibility .25s;}
+  #toTop.show{opacity:1;visibility:visible;}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.pulse-dot{animation:none}.rays{animation:none}.animate-bounce{animation:none}}
+</style>
+</head>
+<body class="font-sans bg-paper text-slate-800">
+
+<!-- ========================= NAV ========================= -->
+<header id="top" class="fixed inset-x-0 top-0 z-50 transition-all duration-300" data-nav>
+  <nav class="mx-auto max-w-6xl px-5 flex items-center justify-between h-16">
+    <a href="#top" class="flex items-center gap-2.5 text-white">
+      <img src="img/logo.png" alt="Fortaleza" class="w-9 h-9 rounded-full object-cover ring-1 ring-steel-light/40 bg-navy-deep">
+      <span class="font-display font-semibold tracking-wide text-[15px] leading-tight">Fortaleza</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-7 text-[13.5px] text-white/85 font-medium">
+      <a class="nav-link" href="#welcome" data-en="Welcome" data-es="Bienvenida">Welcome</a>
+      <a class="nav-link" href="#about" data-en="About" data-es="Nosotros">About</a>
+      <a class="nav-link" href="#beliefs" data-en="Beliefs" data-es="Creencias">Beliefs</a>
+      <a class="nav-link" href="#times" data-en="Times" data-es="Horarios">Times</a>
+      <a class="nav-link" href="#ministries" data-en="Ministries" data-es="Ministerios">Ministries</a>
+      <a class="nav-link" href="#events" data-en="Events" data-es="Eventos">Events</a>
+      <a class="nav-link" href="#visit" data-en="Visit" data-es="Visítanos">Visit</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <!-- language toggle -->
+      <div class="flex items-center rounded-full ring-1 ring-white/30 overflow-hidden text-[12px] font-semibold">
+        <button data-lang="en" class="lang-btn px-2.5 py-1.5 text-white/85">EN</button>
+        <button data-lang="es" class="lang-btn px-2.5 py-1.5 text-white/85">ES</button>
+      </div>
+      <a href="#contact" class="hidden sm:inline-flex items-center rounded-full bg-steel hover:bg-steel-soft text-white text-[13px] font-semibold px-4 py-2 transition" data-en="Contact us" data-es="Contáctanos">Contact us</a>
+      <button data-menu-btn class="lg:hidden text-white p-2" aria-label="Menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div data-menu class="lg:hidden hidden bg-navy-deep/98 backdrop-blur border-t border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-1 text-white/90">
+      <a class="py-2.5 border-b border-white/5" href="#welcome" data-en="Welcome" data-es="Bienvenida">Welcome</a>
+      <a class="py-2.5 border-b border-white/5" href="#about" data-en="About us" data-es="Nosotros">About us</a>
+      <a class="py-2.5 border-b border-white/5" href="#beliefs" data-en="What we believe" data-es="En qué creemos">What we believe</a>
+      <a class="py-2.5 border-b border-white/5" href="#times" data-en="Service times" data-es="Horarios">Service times</a>
+      <a class="py-2.5 border-b border-white/5" href="#ministries" data-en="Ministries" data-es="Ministerios">Ministries</a>
+      <a class="py-2.5 border-b border-white/5" href="#leadership" data-en="Leadership" data-es="Liderazgo">Leadership</a>
+      <a class="py-2.5 border-b border-white/5" href="#events" data-en="Events" data-es="Eventos">Events</a>
+      <a class="py-2.5 border-b border-white/5" href="#gallery" data-en="Gallery" data-es="Galería">Gallery</a>
+      <a class="py-2.5 border-b border-white/5" href="#giving" data-en="Giving" data-es="Ofrendas">Giving</a>
+      <a class="py-2.5" href="#visit" data-en="Visit us" data-es="Visítanos">Visit us</a>
+    </div>
+  </div>
+</header>
+
+<!-- ========================= 1. HERO ========================= -->
+<section class="hero-bg relative text-white overflow-hidden">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="twinkle" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-5 pt-28 pb-24 md:pt-36 md:pb-32 text-center">
+    <img src="img/logo.png" alt="Logo Ministerio Cristiano Fortaleza" width="208" height="208" class="w-40 h-40 md:w-52 md:h-52 mx-auto mb-7 reveal in" style="filter:drop-shadow(0 10px 28px rgba(0,0,0,.45))">
+
+    <p class="reveal in text-steel-light tracking-[0.35em] text-[11px] md:text-xs uppercase mb-4">Houston, Texas</p>
+    <h1 class="reveal in font-display font-bold leading-[1.05] text-4xl md:text-6xl">
+      Ministerio Cristiano
+      <span class="block text-5xl md:text-7xl text-[#e4edf8] mt-1">Fortaleza</span>
+    </h1>
+    <p class="reveal in d1 font-serif italic text-xl md:text-2xl text-white/85 max-w-2xl mx-auto mt-6"
+       data-en="&laquo;The kingdom of heaven suffers violence, and the violent take it by force.&raquo;"
+       data-es="&laquo;El reino de los cielos sufre violencia, y los violentos lo arrebatan.&raquo;">
+      «The kingdom of heaven suffers violence, and the violent take it by force.»
+    </p>
+    <p class="reveal in d1 font-display tracking-[0.2em] text-steel-light text-xs mt-2">MATTHEW 11:12</p>
+
+    <div class="reveal in d2 flex flex-wrap items-center justify-center gap-3 mt-9">
+      <a href="#visit" class="rounded-full bg-steel hover:bg-steel-soft text-white font-semibold px-7 py-3 transition shadow-lg shadow-black/30" data-en="Plan your visit" data-es="Planea tu visita">Plan your visit</a>
+      <a href="#times" class="rounded-full ring-1 ring-white/35 hover:bg-white/10 text-white font-semibold px-7 py-3 transition" data-en="Service times" data-es="Ver horarios">Service times</a>
+    </div>
+  </div>
+  <a href="#opening" class="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-16 text-white/60 hover:text-white transition animate-bounce" aria-label="Scroll down">
+    <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 11l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <svg class="block w-full text-paper" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,48 C240,80 480,80 720,56 C960,32 1200,32 1440,56 L1440,80 L0,80 Z"/></svg>
+</section>
+
+<!-- ========================= 2. OPENING BANNER + COUNTDOWN ========================= -->
+<section id="opening" class="bg-gradient-to-r from-steel to-steel-soft text-white">
+  <div class="mx-auto max-w-5xl px-5 py-8 text-center reveal">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-1">
+      <span class="inline-flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase font-semibold">
+        <span class="w-2.5 h-2.5 rounded-full bg-white pulse-dot"></span> <span data-en="Grand Opening" data-es="Gran Apertura">Grand Opening</span>
+      </span>
+      <span class="font-display text-2xl md:text-3xl font-bold" data-en="Saturday, January 2, 2027" data-es="Sábado 2 de Enero, 2027">Saturday, January 2, 2027</span>
+    </div>
+    <div data-countdown class="mt-5 grid grid-cols-4 gap-1.5 xs:gap-2.5 sm:gap-4 max-w-[300px] sm:max-w-md mx-auto">
+      <div class="rounded-xl bg-white/15 ring-1 ring-white/25 px-1 py-2 sm:px-5 sm:py-3">
+        <div data-cd="days" class="font-display text-xl xs:text-2xl sm:text-3xl font-bold tabular-nums leading-none">--</div>
+        <div class="text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-wider text-white/80 mt-1" data-en="Days" data-es="Días">Days</div>
+      </div>
+      <div class="rounded-xl bg-white/15 ring-1 ring-white/25 px-1 py-2 sm:px-5 sm:py-3">
+        <div data-cd="hours" class="font-display text-xl xs:text-2xl sm:text-3xl font-bold tabular-nums leading-none">--</div>
+        <div class="text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-wider text-white/80 mt-1" data-en="Hours" data-es="Horas">Hours</div>
+      </div>
+      <div class="rounded-xl bg-white/15 ring-1 ring-white/25 px-1 py-2 sm:px-5 sm:py-3">
+        <div data-cd="minutes" class="font-display text-xl xs:text-2xl sm:text-3xl font-bold tabular-nums leading-none">--</div>
+        <div class="text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-wider text-white/80 mt-1" data-en="Minutes" data-es="Minutos">Minutes</div>
+      </div>
+      <div class="rounded-xl bg-white/15 ring-1 ring-white/25 px-1 py-2 sm:px-5 sm:py-3">
+        <div data-cd="seconds" class="font-display text-xl xs:text-2xl sm:text-3xl font-bold tabular-nums leading-none">--</div>
+        <div class="text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-wider text-white/80 mt-1" data-en="Seconds" data-es="Segundos">Seconds</div>
+      </div>
+    </div>
+    <p class="mt-4 text-white/90 text-sm" data-en="Come celebrate this new beginning with us!" data-es="¡Ven y celebra con nosotros este nuevo comienzo!">Come celebrate this new beginning with us!</p>
+    <p data-countdown-done class="mt-4 font-display text-xl hidden" data-en="We are open — welcome home! 🎉" data-es="¡Ya estamos abiertos — bienvenido a casa! 🎉">We are open — welcome home! 🎉</p>
+  </div>
+</section>
+
+<!-- ========================= 3. WELCOME ========================= -->
+<section id="welcome" class="py-20 md:py-24">
+  <div class="mx-auto max-w-3xl px-5 text-center">
+    <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Welcome home" data-es="Bienvenido a casa">Welcome home</p>
+    <h2 class="reveal font-display text-3xl md:text-4xl text-navy mb-6" data-en="A place to find strength in God" data-es="Un lugar para encontrar fortaleza en Dios">A place to find strength in God</h2>
+    <p class="reveal d1 font-serif text-xl md:text-2xl text-slate-600 leading-relaxed"
+       data-en="More than a church, we are a family. Here you will find a place to worship, grow in faith, and belong to a community that welcomes you with open arms. No matter where you come from or how you got here, there is a place for you at Fortaleza."
+       data-es="Más que una iglesia, somos una familia. Aquí encontrarás un espacio para adorar, crecer en la fe y ser parte de una comunidad que te recibe con los brazos abiertos. Sin importar de dónde vengas o cómo hayas llegado, hay un lugar para ti en Fortaleza.">
+      More than a church, we are a family. Here you will find a place to worship, grow in faith, and belong to a community that welcomes you with open arms. No matter where you come from or how you got here, there is a place for you at Fortaleza.
+    </p>
+    <div class="reveal d2 mt-8 inline-flex items-center gap-2 text-sm text-slate-500">
+      <span class="badge-demo uppercase bg-sand text-steel rounded-full px-2.5 py-1 ring-1 ring-steel/20" data-en="Sample text" data-es="Texto de ejemplo">Sample text</span>
+      <span data-en="— we'll replace it with the pastor's message" data-es="— lo reemplazamos con el mensaje del pastor">— we'll replace it with the pastor's message</span>
+    </div>
+  </div>
+</section>
+
+<div class="mx-auto max-w-5xl px-5"><div class="divider"></div></div>
+
+<!-- ========================= VIDEO BAND: WORSHIP ========================= -->
+<section class="relative overflow-hidden bg-navy-deep">
+  <div class="relative w-full aspect-video md:aspect-[21/9] max-h-[72vh]" style="background-image:url('img/hero.jpg');background-size:cover;background-position:center">
+    <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3G4mOw6yd6G03GiDo9f1Nir3QjC/hf_20261223_033928_06fe420f-27a0-4e56-8f6c-9d9cf78ca535.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy/25 to-navy-deep/50"></div>
+    <div class="absolute inset-0 flex items-center justify-center text-center px-5">
+      <div class="reveal max-w-3xl">
+        <p class="text-steel-light tracking-[0.3em] text-xs uppercase mb-4" data-en="Come and worship" data-es="Ven y adora">Come and worship</p>
+        <p class="font-display text-2xl md:text-4xl text-white leading-snug drop-shadow-lg"
+           data-en="“Oh come, let us worship and bow down; let us kneel before the Lord.”"
+           data-es="«Vengan, adoremos y postrémonos; arrodillémonos delante del Señor.»">“Oh come, let us worship and bow down; let us kneel before the Lord.”</p>
+        <p class="text-white/60 text-sm mt-4 tracking-wide">Salmo 95:6</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 4. ABOUT / HISTORY ========================= -->
+<section id="about" class="py-20 md:py-24">
+  <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <div class="relative aspect-[4/3] rounded-2xl overflow-hidden ring-1 ring-navy/10 shadow-xl bg-gradient-to-br from-navy to-steel">
+        <div class="photo-fill" style="background-image:url('img/about.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/40 to-transparent"></div>
+      </div>
+    </div>
+    <div>
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Our story" data-es="Nuestra historia">Our story</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy mb-5" data-en="A work God began" data-es="Una obra que Dios comenzó">A work God began</h2>
+      <p class="reveal d1 text-slate-600 leading-relaxed mb-4"
+         data-en="Ministerio Cristiano Fortaleza was born from the desire to see lives transformed by the love of Christ in the city of Houston. Through effort, prayer, and faith, we open our doors this January to serve our community and every family seeking God."
+         data-es="Ministerio Cristiano Fortaleza nace del deseo de ver vidas transformadas por el amor de Cristo en la ciudad de Houston. Con esfuerzo, oración y fe, abrimos nuestras puertas en enero para servir a la comunidad y a toda familia que busque a Dios.">
+        Ministerio Cristiano Fortaleza was born from the desire to see lives transformed by the love of Christ in the city of Houston. Through effort, prayer, and faith, we open our doors this January to serve our community and every family seeking God.
+      </p>
+      <p class="reveal d1 text-slate-600 leading-relaxed mb-6"
+         data-en="Our name, Fortaleza (Strength), and our verse, Matthew 11:12, reflect who we are: a people pressing forward with determination in the Kingdom of God."
+         data-es="Nuestro nombre, Fortaleza, y nuestro versículo, Mateo 11:12, reflejan quiénes somos: un pueblo que avanza con determinación en el Reino de Dios.">
+        Our name, Fortaleza (Strength), and our verse, Matthew 11:12, reflect who we are: a people pressing forward with determination in the Kingdom of God.
+      </p>
+      <span class="reveal d2 badge-demo uppercase bg-sand text-steel rounded-full px-2.5 py-1 ring-1 ring-steel/20" data-en="Draft — to confirm with Emerson" data-es="Borrador — por confirmar con Emerson">Draft — to confirm with Emerson</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 5. MISSION & VISION ========================= -->
+<section class="py-20 md:py-24 bg-navy text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-30" style="background:radial-gradient(600px 300px at 20% 0,rgba(91,134,184,.5),transparent 60%)"></div>
+  <div class="relative mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel-light tracking-[0.3em] text-xs uppercase mb-3" data-en="Our purpose" data-es="Nuestro propósito">Our purpose</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl" data-en="Mission & Vision" data-es="Misión y Visión">Mission &amp; Vision</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal card-sheen rounded-2xl p-8 ring-1 ring-white/10">
+        <span class="text-3xl">🎯</span>
+        <h3 class="font-display text-2xl mt-3 mb-3" data-en="Mission" data-es="Misión">Mission</h3>
+        <p class="text-white/75 leading-relaxed" data-en="To share the gospel of Jesus Christ, make disciples, and serve our community with love, bringing hope to every home in Houston." data-es="Compartir el evangelio de Jesucristo, hacer discípulos y servir a nuestra comunidad con amor, llevando esperanza a cada hogar de Houston.">To share the gospel of Jesus Christ, make disciples, and serve our community with love, bringing hope to every home in Houston.</p>
+      </div>
+      <div class="reveal d1 card-sheen rounded-2xl p-8 ring-1 ring-white/10">
+        <span class="text-3xl">🕊️</span>
+        <h3 class="font-display text-2xl mt-3 mb-3" data-en="Vision" data-es="Visión">Vision</h3>
+        <p class="text-white/75 leading-relaxed" data-en="To be a church strong in faith, united in love, and committed to the transformation of lives for the glory of God." data-es="Ser una iglesia fuerte en la fe, unida en el amor y comprometida con la transformación de vidas para la gloria de Dios.">To be a church strong in faith, united in love, and committed to the transformation of lives for the glory of God.</p>
+      </div>
+    </div>
+    <p class="reveal d2 text-center text-white/50 text-sm mt-7"><span class="badge-demo uppercase bg-white/10 rounded-full px-2.5 py-1" data-en="Sample" data-es="Ejemplo">Sample</span> <span data-en="— adjusts to the pastor's words" data-es="— se ajusta a las palabras del pastor">— adjusts to the pastor's words</span></p>
+  </div>
+</section>
+
+<!-- ========================= 6. BELIEFS ========================= -->
+<section id="beliefs" class="py-20 md:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Our faith" data-es="Nuestra fe">Our faith</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="What we believe" data-es="En qué creemos">What we believe</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="belief reveal group relative rounded-2xl overflow-hidden ring-1 ring-navy/15 shadow-md min-h-[230px] bg-gradient-to-br from-navy to-steel">
+        <div class="belief-img" style="background-image:url('img/b-bible.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/80 to-navy/45"></div>
+        <div class="relative p-7 h-full min-h-[230px] flex flex-col justify-end text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm grid place-items-center mb-3 text-steel-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 7c-1.8-1.2-4-1.6-6.2-1.2A1 1 0 0 0 5 6.8v11.4a1 1 0 0 0 1.2 1C8.2 18.8 10.4 19.2 12 20c1.6-.8 3.8-1.2 5.8-.8a1 1 0 0 0 1.2-1V6.8a1 1 0 0 0-.8-1C16 5.4 13.8 5.8 12 7Z"/><path d="M12 7v13"/><path d="M12 10.3v3M10.5 11.8h3"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-1.5" data-en="The Bible" data-es="La Biblia">The Bible</h3>
+          <p class="text-white/85 text-[15px] leading-relaxed" data-en="We believe the Bible is the inspired Word of God and our guide for life and faith." data-es="Creemos que la Biblia es la Palabra inspirada de Dios y nuestra guía para la vida y la fe.">We believe the Bible is the inspired Word of God and our guide for life and faith.</p>
+        </div>
+      </article>
+      <article class="belief reveal d1 group relative rounded-2xl overflow-hidden ring-1 ring-navy/15 shadow-md min-h-[230px] bg-gradient-to-br from-navy to-steel">
+        <div class="belief-img" style="background-image:url('img/b-jesus.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/80 to-navy/45"></div>
+        <div class="relative p-7 h-full min-h-[230px] flex flex-col justify-end text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm grid place-items-center mb-3 text-steel-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 3.5v17M8 9h8"/><path d="M5.2 6.2 6.4 7.4M18.8 6.2 17.6 7.4M4 12h1.4M18.6 12H20"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-1.5" data-en="Jesus Christ" data-es="Jesucristo">Jesus Christ</h3>
+          <p class="text-white/85 text-[15px] leading-relaxed" data-en="We believe in Jesus as the Son of God, our Savior, who died and rose again for us." data-es="Creemos en Jesús como el Hijo de Dios, nuestro Salvador, que murió y resucitó por nosotros.">We believe in Jesus as the Son of God, our Savior, who died and rose again for us.</p>
+        </div>
+      </article>
+      <article class="belief reveal d2 group relative rounded-2xl overflow-hidden ring-1 ring-navy/15 shadow-md min-h-[230px] bg-gradient-to-br from-navy to-steel">
+        <div class="belief-img" style="background-image:url('img/b-spirit.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/80 to-navy/45"></div>
+        <div class="relative p-7 h-full min-h-[230px] flex flex-col justify-end text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm grid place-items-center mb-3 text-steel-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M4 14.5c2.8.5 5-.5 6.6-2.8"/><path d="M10.6 11.7C11.7 9.1 14.4 8 17 8.6c1.5.3 2.6 1.3 3.8.6-.4 3.6-3.2 6.3-6.8 6.3-1.7 0-3.2-.7-4.4-1.9"/><path d="M14.6 8.3 16.8 5"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-1.5" data-en="The Holy Spirit" data-es="El Espíritu Santo">The Holy Spirit</h3>
+          <p class="text-white/85 text-[15px] leading-relaxed" data-en="We believe in the power of the Holy Spirit who guides, comforts, and strengthens believers each day." data-es="Creemos en el poder del Espíritu Santo que guía, consuela y fortalece al creyente cada día.">We believe in the power of the Holy Spirit who guides, comforts, and strengthens believers each day.</p>
+        </div>
+      </article>
+      <article class="belief reveal group relative rounded-2xl overflow-hidden ring-1 ring-navy/15 shadow-md min-h-[230px] bg-gradient-to-br from-navy to-steel">
+        <div class="belief-img" style="background-image:url('img/b-salvation.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/80 to-navy/45"></div>
+        <div class="relative p-7 h-full min-h-[230px] flex flex-col justify-end text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm grid place-items-center mb-3 text-steel-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 20.5C7.2 17.1 4.5 14.3 4.5 10.9 4.5 8.4 6.4 6.8 8.5 6.8c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2 2.1 0 4 1.6 4 4.1 0 .5-.1 1-.2 1.4"/><path d="M12 9.5v4.4M9.8 11.7h4.4"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-1.5" data-en="Salvation" data-es="La Salvación">Salvation</h3>
+          <p class="text-white/85 text-[15px] leading-relaxed" data-en="We believe salvation is a gift of God's grace, received through faith in Jesus Christ." data-es="Creemos que la salvación es un regalo de la gracia de Dios, recibido por la fe en Jesucristo.">We believe salvation is a gift of God's grace, received through faith in Jesus Christ.</p>
+        </div>
+      </article>
+      <article class="belief reveal d1 group relative rounded-2xl overflow-hidden ring-1 ring-navy/15 shadow-md min-h-[230px] bg-gradient-to-br from-navy to-steel">
+        <div class="belief-img" style="background-image:url('img/b-prayer.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/80 to-navy/45"></div>
+        <div class="relative p-7 h-full min-h-[230px] flex flex-col justify-end text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm grid place-items-center mb-3 text-steel-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 4c-1.4 2.4-2.3 4.8-2.3 8.2V15l-1.9 2.4"/><path d="M12 4c1.4 2.4 2.3 4.8 2.3 8.2V15l1.9 2.4"/><path d="M9.2 17.6h5.6"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-1.5" data-en="Prayer" data-es="La Oración">Prayer</h3>
+          <p class="text-white/85 text-[15px] leading-relaxed" data-en="We believe in the power of prayer as the way to draw near and speak with God." data-es="Creemos en el poder de la oración como el medio para acercarnos y hablar con Dios.">We believe in the power of prayer as the way to draw near and speak with God.</p>
+        </div>
+      </article>
+      <article class="belief reveal d2 group relative rounded-2xl overflow-hidden ring-1 ring-navy/15 shadow-md min-h-[230px] bg-gradient-to-br from-navy to-steel">
+        <div class="belief-img" style="background-image:url('img/b-community.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/80 to-navy/45"></div>
+        <div class="relative p-7 h-full min-h-[230px] flex flex-col justify-end text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm grid place-items-center mb-3 text-steel-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="9" cy="8.5" r="2.5"/><circle cx="16.5" cy="9.5" r="2"/><path d="M4 18.5c0-2.8 2.2-5 5-5 1.6 0 3 .7 3.9 1.9"/><path d="M14.5 13.8c2.2 0 4 1.8 4 4.2"/></svg>
+          </div>
+          <h3 class="font-display text-xl mb-1.5" data-en="Community" data-es="La Comunidad">Community</h3>
+          <p class="text-white/85 text-[15px] leading-relaxed" data-en="We believe in living out our faith together, supporting one another and growing as a family in Christ." data-es="Creemos en vivir la fe en comunidad, apoyándonos y creciendo juntos como familia en Cristo.">We believe in living out our faith together, supporting one another and growing as a family in Christ.</p>
+        </div>
+      </article>
+    </div>
+    <p class="reveal d2 text-center text-slate-500 text-sm mt-8"><span class="badge-demo uppercase bg-sand text-steel rounded-full px-2.5 py-1 ring-1 ring-steel/20" data-en="Sample" data-es="Ejemplo">Sample</span> <span data-en="— we'll replace it with the church's official statement of faith" data-es="— reemplazamos con la declaración de fe oficial de la iglesia">— we'll replace it with the church's official statement of faith</span></p>
+  </div>
+</section>
+
+<!-- ========================= 7. SERVICE TIMES ========================= -->
+<section id="times" class="py-20 md:py-24 bg-sand">
+  <div class="mx-auto max-w-4xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Gatherings" data-es="Reuniones">Gatherings</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="Service times" data-es="Horarios de servicio">Service times</h2>
+      <p class="reveal d1 text-slate-500 mt-3" data-en="We gather every week. Everyone is welcome!" data-es="Te esperamos cada semana. ¡Todos son bienvenidos!">We gather every week. Everyone is welcome!</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="reveal rounded-2xl bg-white p-7 text-center ring-1 ring-navy/10 shadow-sm border-t-4 border-steel">
+        <p class="font-display text-xl text-navy" data-en="Wednesday" data-es="Miércoles">Wednesday</p>
+        <p class="text-steel font-semibold mt-2 text-lg">7:00 – 9:00 PM</p>
+        <p class="text-slate-500 text-sm mt-1" data-en="Bible study" data-es="Estudio bíblico">Bible study</p>
+      </div>
+      <div class="reveal d1 rounded-2xl bg-white p-7 text-center ring-1 ring-navy/10 shadow-sm border-t-4 border-steel">
+        <p class="font-display text-xl text-navy" data-en="Saturday" data-es="Sábados">Saturday</p>
+        <p class="text-steel font-semibold mt-2 text-lg">7:00 – 9:00 PM</p>
+        <p class="text-slate-500 text-sm mt-1" data-en="Worship service" data-es="Servicio de adoración">Worship service</p>
+      </div>
+      <div class="reveal d2 rounded-2xl bg-white p-7 text-center ring-1 ring-navy/10 shadow-sm border-t-4 border-steel">
+        <p class="font-display text-xl text-navy" data-en="Sunday" data-es="Domingos">Sunday</p>
+        <p class="text-steel font-semibold mt-2 text-lg">5:00 – 7:00 PM</p>
+        <p class="text-slate-500 text-sm mt-1" data-en="Family service" data-es="Servicio familiar">Family service</p>
+      </div>
+    </div>
+    <p class="reveal d2 text-center text-slate-500 text-xs mt-6" data-en="Service themes are examples and can be adjusted." data-es="Los temas de cada reunión son de ejemplo y se pueden ajustar.">Service themes are examples and can be adjusted.</p>
+  </div>
+</section>
+
+<!-- ========================= 8. FIRST VISIT ========================= -->
+<section id="firstvisit" class="py-20 md:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="First time?" data-es="¿Es tu primera vez?">First time?</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="What to expect" data-es="Qué esperar en tu visita">What to expect</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="reveal text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-navy text-white grid place-items-center font-display text-xl mb-4">1</div>
+        <h3 class="font-display text-lg text-navy mb-2" data-en="Arrive and relax" data-es="Llega y relájate">Arrive and relax</h3>
+        <p class="text-slate-600 text-[15px]" data-en="Come as you are. Someone will greet you at the door and help you feel at home." data-es="Ven como eres. Alguien te recibirá en la puerta y te ayudará a sentirte en casa.">Come as you are. Someone will greet you at the door and help you feel at home.</p>
+      </div>
+      <div class="reveal d1 text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-navy text-white grid place-items-center font-display text-xl mb-4">2</div>
+        <h3 class="font-display text-lg text-navy mb-2" data-en="Worship with us" data-es="Adora con nosotros">Worship with us</h3>
+        <p class="text-slate-600 text-[15px]" data-en="Enjoy a time of praise, prayer, and an encouraging, uplifting message." data-es="Disfruta un tiempo de alabanza, oración y una palabra que anima y edifica.">Enjoy a time of praise, prayer, and an encouraging, uplifting message.</p>
+      </div>
+      <div class="reveal d2 text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-navy text-white grid place-items-center font-display text-xl mb-4">3</div>
+        <h3 class="font-display text-lg text-navy mb-2" data-en="Connect" data-es="Conéctate">Connect</h3>
+        <p class="text-slate-600 text-[15px]" data-en="Stay and say hello. We'd love to meet you and walk with you in your faith." data-es="Quédate a saludar. Queremos conocerte y caminar contigo en tu fe.">Stay and say hello. We'd love to meet you and walk with you in your faith.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 9. MINISTRIES ========================= -->
+<section id="ministries" class="py-20 md:py-24 bg-navy text-white">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel-light tracking-[0.3em] text-xs uppercase mb-3" data-en="Serve and grow" data-es="Sirve y crece">Serve and grow</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl" data-en="Our ministries" data-es="Nuestros ministerios">Our ministries</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">👨‍👩‍👧‍👦</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Families" data-es="Familias">Families</h3><p class="text-white/70 text-sm" data-en="Strengthening homes in faith." data-es="Fortaleciendo hogares en la fe.">Strengthening homes in faith.</p></div>
+      <div class="reveal d1 card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">🧒</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Children" data-es="Niños">Children</h3><p class="text-white/70 text-sm" data-en="Teaching our little ones." data-es="Enseñando a los más pequeños.">Teaching our little ones.</p></div>
+      <div class="reveal d2 card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">🙋</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Youth" data-es="Jóvenes">Youth</h3><p class="text-white/70 text-sm" data-en="A generation for Christ." data-es="Una generación para Cristo.">A generation for Christ.</p></div>
+      <div class="reveal d3 card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">🎶</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Worship" data-es="Alabanza">Worship</h3><p class="text-white/70 text-sm" data-en="Worshiping God through music." data-es="Adorando a Dios con música.">Worshiping God through music.</p></div>
+      <div class="reveal card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">👩</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Women" data-es="Damas">Women</h3><p class="text-white/70 text-sm" data-en="Women of faith and purpose." data-es="Mujeres de fe y propósito.">Women of faith and purpose.</p></div>
+      <div class="reveal d1 card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">👨</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Men" data-es="Caballeros">Men</h3><p class="text-white/70 text-sm" data-en="Men after God's own heart." data-es="Hombres conforme al corazón de Dios.">Men after God's own heart.</p></div>
+      <div class="reveal d2 card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">🤲</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Prayer" data-es="Oración">Prayer</h3><p class="text-white/70 text-sm" data-en="Interceding for the church." data-es="Intercediendo por la iglesia.">Interceding for the church.</p></div>
+      <div class="reveal d3 card-sheen rounded-2xl p-6 ring-1 ring-white/10"><span class="text-2xl">❤️</span><h3 class="font-display text-lg mt-3 mb-1" data-en="Outreach" data-es="Servicio social">Outreach</h3><p class="text-white/70 text-sm" data-en="Helping the community." data-es="Ayudando a la comunidad.">Helping the community.</p></div>
+    </div>
+    <p class="reveal d2 text-center text-white/50 text-sm mt-8"><span class="badge-demo uppercase bg-white/10 rounded-full px-2.5 py-1" data-en="Sample" data-es="Ejemplo">Sample</span> <span data-en="— adjusts to the church's real ministries" data-es="— se ajusta a los ministerios reales de la iglesia">— adjusts to the church's real ministries</span></p>
+  </div>
+</section>
+
+<!-- ========================= 10. LEADERSHIP ========================= -->
+<section id="leadership" class="py-20 md:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Who leads" data-es="Quiénes guían">Who leads</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="Our leadership" data-es="Nuestro liderazgo">Our leadership</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-7 max-w-4xl mx-auto">
+      <div class="reveal text-center">
+        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-navy to-steel ring-4 ring-sand grid place-items-center text-white/80 mb-4">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="22" cy="15" r="8"/><path d="M6 40c0-9 7-14 16-14s16 5 16 14" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-display text-xl text-navy" data-en="Pastor" data-es="Pastor">Pastor</h3>
+        <p class="text-steel text-sm font-medium" data-en="Name to confirm" data-es="Nombre por confirmar">Name to confirm</p>
+        <p class="text-slate-500 text-sm mt-2" data-en="A short bio of the pastor and his calling to ministry." data-es="Breve biografía del pastor y su llamado al ministerio.">A short bio of the pastor and his calling to ministry.</p>
+      </div>
+      <div class="reveal d1 text-center">
+        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-navy to-steel ring-4 ring-sand grid place-items-center text-white/80 mb-4">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="22" cy="15" r="8"/><path d="M6 40c0-9 7-14 16-14s16 5 16 14" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-display text-xl text-navy" data-en="Co-Pastor" data-es="Co-Pastora">Co-Pastor</h3>
+        <p class="text-steel text-sm font-medium" data-en="Name to confirm" data-es="Nombre por confirmar">Name to confirm</p>
+        <p class="text-slate-500 text-sm mt-2" data-en="A short bio and role within the church." data-es="Breve biografía y rol dentro de la iglesia.">A short bio and role within the church.</p>
+      </div>
+      <div class="reveal d2 text-center">
+        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-navy to-steel ring-4 ring-sand grid place-items-center text-white/80 mb-4">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="22" cy="15" r="8"/><path d="M6 40c0-9 7-14 16-14s16 5 16 14" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-display text-xl text-navy" data-en="Leader" data-es="Líder">Leader</h3>
+        <p class="text-steel text-sm font-medium" data-en="Name to confirm" data-es="Nombre por confirmar">Name to confirm</p>
+        <p class="text-slate-500 text-sm mt-2" data-en="A short description of the area they lead." data-es="Breve descripción del área que lidera.">A short description of the area they lead.</p>
+      </div>
+    </div>
+    <p class="reveal d2 text-center text-slate-500 text-sm mt-8"><span class="badge-demo uppercase bg-sand text-steel rounded-full px-2.5 py-1 ring-1 ring-steel/20" data-en="Placeholders" data-es="Marcadores">Placeholders</span> <span data-en="— real names and photos will complete it" data-es="— con fotos y nombres reales quedará completo">— real names and photos will complete it</span></p>
+  </div>
+</section>
+
+<!-- ========================= 11. EVENTS ========================= -->
+<section id="events" class="py-20 md:py-24 bg-sand">
+  <div class="mx-auto max-w-4xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Calendar" data-es="Agenda">Calendar</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="Upcoming events" data-es="Próximos eventos">Upcoming events</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="reveal flex items-center gap-5 bg-white rounded-2xl p-5 ring-1 ring-navy/10 shadow-sm">
+        <div class="shrink-0 w-16 text-center">
+          <div class="font-display text-2xl text-steel leading-none">2</div>
+          <div class="text-xs uppercase tracking-wide text-slate-500" data-en="Jan" data-es="Ene">Jan</div>
+        </div>
+        <div class="border-l border-navy/10 pl-5">
+          <h3 class="font-semibold text-navy" data-en="Grand Opening" data-es="Gran Apertura">Grand Opening</h3>
+          <p class="text-slate-500 text-sm" data-en="Inaugural service · 9030 W. Little York Rd." data-es="Servicio inaugural de la iglesia · 9030 W. Little York Rd.">Inaugural service · 9030 W. Little York Rd.</p>
+        </div>
+      </div>
+      <div class="reveal d1 flex items-center gap-5 bg-white rounded-2xl p-5 ring-1 ring-navy/10 shadow-sm">
+        <div class="shrink-0 w-16 text-center"><div class="font-display text-2xl text-steel leading-none">—</div><div class="text-xs uppercase tracking-wide text-slate-500" data-en="Soon" data-es="Próx.">Soon</div></div>
+        <div class="border-l border-navy/10 pl-5">
+          <h3 class="font-semibold text-navy" data-en="Night of prayer" data-es="Noche de oración">Night of prayer</h3>
+          <p class="text-slate-500 text-sm" data-en="Sample event — date and details to confirm." data-es="Evento de ejemplo — por confirmar fecha y detalles.">Sample event — date and details to confirm.</p>
+        </div>
+      </div>
+      <div class="reveal d2 flex items-center gap-5 bg-white rounded-2xl p-5 ring-1 ring-navy/10 shadow-sm">
+        <div class="shrink-0 w-16 text-center"><div class="font-display text-2xl text-steel leading-none">—</div><div class="text-xs uppercase tracking-wide text-slate-500" data-en="Soon" data-es="Próx.">Soon</div></div>
+        <div class="border-l border-navy/10 pl-5">
+          <h3 class="font-semibold text-navy" data-en="Youth gathering" data-es="Reunión de jóvenes">Youth gathering</h3>
+          <p class="text-slate-500 text-sm" data-en="Sample event — date and details to confirm." data-es="Evento de ejemplo — por confirmar fecha y detalles.">Sample event — date and details to confirm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 12. SERMONS / MEDIA ========================= -->
+<section id="sermons" class="py-20 md:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Messages" data-es="Mensajes">Messages</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="Sermons & teachings" data-es="Prédicas y enseñanzas">Sermons &amp; teachings</h2>
+      <p class="reveal d1 text-slate-500 mt-3" data-en="Soon you'll be able to watch and listen to our messages here." data-es="Pronto podrás ver y escuchar nuestros mensajes aquí.">Soon you'll be able to watch and listen to our messages here.</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="reveal rounded-2xl overflow-hidden ring-1 ring-navy/10 shadow-sm bg-white">
+        <div class="aspect-video bg-gradient-to-br from-navy to-steel grid place-items-center text-white/85"><svg width="46" height="46" fill="currentColor"><path d="M18 14l16 9-16 9z"/></svg></div>
+        <div class="p-5"><h3 class="font-semibold text-navy" data-en="Message title" data-es="Título del mensaje">Message title</h3><p class="text-slate-500 text-sm" data-en="Speaker · date" data-es="Predicador · fecha">Speaker · date</p></div>
+      </div>
+      <div class="reveal d1 rounded-2xl overflow-hidden ring-1 ring-navy/10 shadow-sm bg-white">
+        <div class="aspect-video bg-gradient-to-br from-navy to-steel grid place-items-center text-white/85"><svg width="46" height="46" fill="currentColor"><path d="M18 14l16 9-16 9z"/></svg></div>
+        <div class="p-5"><h3 class="font-semibold text-navy" data-en="Message title" data-es="Título del mensaje">Message title</h3><p class="text-slate-500 text-sm" data-en="Speaker · date" data-es="Predicador · fecha">Speaker · date</p></div>
+      </div>
+      <div class="reveal d2 rounded-2xl overflow-hidden ring-1 ring-navy/10 shadow-sm bg-white">
+        <div class="aspect-video bg-gradient-to-br from-navy to-steel grid place-items-center text-white/85"><svg width="46" height="46" fill="currentColor"><path d="M18 14l16 9-16 9z"/></svg></div>
+        <div class="p-5"><h3 class="font-semibold text-navy" data-en="Message title" data-es="Título del mensaje">Message title</h3><p class="text-slate-500 text-sm" data-en="Speaker · date" data-es="Predicador · fecha">Speaker · date</p></div>
+      </div>
+    </div>
+    <p class="reveal d2 text-center text-slate-500 text-sm mt-8" data-en="Can connect to the church's YouTube or Facebook when available." data-es="Se puede conectar con YouTube o Facebook de la iglesia cuando esté disponible.">Can connect to the church's YouTube or Facebook when available.</p>
+  </div>
+</section>
+
+<!-- ========================= 13. GALLERY ========================= -->
+<section id="gallery" class="py-20 md:py-24 bg-navy">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel-light tracking-[0.3em] text-xs uppercase mb-3" data-en="Moments" data-es="Momentos">Moments</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-white" data-en="Gallery" data-es="Galería">Gallery</h2>
+    </div>
+    <div class="reveal relative w-full aspect-video rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl mb-6 bg-navy-deep" style="background-image:url('img/about.jpg');background-size:cover;background-position:center">
+      <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="img/about.jpg">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3G4mOw6yd6G03GiDo9f1Nir3QjC/hf_20261223_033928_16ed5fa7-3e34-4ba9-9d19-fbd2ddbd04b6.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/60 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5 md:p-6">
+        <p class="font-display text-xl md:text-2xl text-white drop-shadow" data-en="A family that welcomes you" data-es="Una familia que te recibe">A family that welcomes you</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="reveal relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/g-worship.jpg')"></div></div>
+      <div class="reveal d1 relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/b-community.jpg')"></div></div>
+      <div class="reveal d2 relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/b-prayer.jpg')"></div></div>
+      <div class="reveal d3 relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/b-jesus.jpg')"></div></div>
+      <div class="reveal relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/b-spirit.jpg')"></div></div>
+      <div class="reveal d1 relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/about.jpg')"></div></div>
+      <div class="reveal d2 relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/b-salvation.jpg')"></div></div>
+      <div class="reveal d3 relative aspect-square rounded-xl overflow-hidden ring-1 ring-white/10 bg-navy-deep group"><div class="photo-fill transition-transform duration-700 group-hover:scale-110" style="background-image:url('img/b-bible.jpg')"></div></div>
+    </div>
+    <p class="reveal d2 text-center text-white/50 text-sm mt-8" data-en="Ready for the church's real photos and activities." data-es="Espacio listo para las fotos reales de la iglesia y sus actividades.">Ready for the church's real photos and activities.</p>
+  </div>
+</section>
+
+<!-- ========================= 14. TESTIMONIES ========================= -->
+<section id="testimonies" class="py-20 md:py-24">
+  <div class="mx-auto max-w-5xl px-5">
+    <div class="text-center mb-12">
+      <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Lives transformed" data-es="Vidas transformadas">Lives transformed</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl text-navy" data-en="Testimonies" data-es="Testimonios">Testimonies</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <figure class="reveal rounded-2xl bg-sand p-7 ring-1 ring-navy/5">
+        <div class="text-steel text-4xl font-serif leading-none">“</div>
+        <blockquote class="text-slate-600 font-serif text-lg italic -mt-2" data-en="In this church I found peace and a family that held me up through hard times." data-es="En esta iglesia encontré paz y una familia que me sostuvo en los momentos difíciles.">In this church I found peace and a family that held me up through hard times.</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold text-navy" data-en="— Sample testimony" data-es="— Testimonio de ejemplo">— Sample testimony</figcaption>
+      </figure>
+      <figure class="reveal d1 rounded-2xl bg-sand p-7 ring-1 ring-navy/5">
+        <div class="text-steel text-4xl font-serif leading-none">“</div>
+        <blockquote class="text-slate-600 font-serif text-lg italic -mt-2" data-en="God changed my life and my family's. Here I learned what strength in Him means." data-es="Dios cambió mi vida y la de mi familia. Aquí aprendí lo que significa fortaleza en Él.">God changed my life and my family's. Here I learned what strength in Him means.</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold text-navy" data-en="— Sample testimony" data-es="— Testimonio de ejemplo">— Sample testimony</figcaption>
+      </figure>
+      <figure class="reveal d2 rounded-2xl bg-sand p-7 ring-1 ring-navy/5">
+        <div class="text-steel text-4xl font-serif leading-none">“</div>
+        <blockquote class="text-slate-600 font-serif text-lg italic -mt-2" data-en="A place where everyone is welcome and the love of Christ is truly felt." data-es="Un lugar donde todos son bienvenidos y el amor de Cristo se siente de verdad.">A place where everyone is welcome and the love of Christ is truly felt.</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold text-navy" data-en="— Sample testimony" data-es="— Testimonio de ejemplo">— Sample testimony</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= 15. GIVING ========================= -->
+<section id="giving" class="py-20 md:py-24 bg-gradient-to-br from-navy to-navy-deep text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-25" style="background:radial-gradient(600px 300px at 80% 100%,rgba(91,134,184,.6),transparent 60%)"></div>
+  <div class="relative mx-auto max-w-3xl px-5 text-center">
+    <p class="reveal text-steel-light tracking-[0.3em] text-xs uppercase mb-3" data-en="Give cheerfully" data-es="Da con alegría">Give cheerfully</p>
+    <h2 class="reveal font-display text-3xl md:text-4xl mb-5" data-en="Giving & tithes" data-es="Ofrendas y diezmos">Giving &amp; tithes</h2>
+    <p class="reveal d1 text-white/80 leading-relaxed mb-8"
+       data-en="Your generosity makes God's work possible and helps our church grow. &laquo;Each of you should give what you have decided in your heart to give… for God loves a cheerful giver.&raquo; — 2 Corinthians 9:7"
+       data-es="Tu generosidad hace posible la obra de Dios y el crecimiento de nuestra iglesia. &laquo;Cada uno dé como propuso en su corazón… porque Dios ama al dador alegre.&raquo; — 2 Corintios 9:7">
+      Your generosity makes God's work possible and helps our church grow. «Each of you should give what you have decided in your heart to give… for God loves a cheerful giver.» — 2 Corinthians 9:7
+    </p>
+    <div class="reveal d2 inline-flex flex-wrap justify-center gap-3">
+      <span class="rounded-full ring-1 ring-white/25 px-5 py-2.5 text-sm" data-en="💳 In person" data-es="💳 En persona">💳 In person</span>
+      <span class="rounded-full ring-1 ring-white/25 px-5 py-2.5 text-sm" data-en="📱 Payment app (TBD)" data-es="📱 App de pago (por definir)">📱 Payment app (TBD)</span>
+      <span class="rounded-full ring-1 ring-white/25 px-5 py-2.5 text-sm" data-en="🏦 Transfer (TBD)" data-es="🏦 Transferencia (por definir)">🏦 Transfer (TBD)</span>
+    </div>
+    <p class="reveal d2 text-white/45 text-sm mt-6" data-en="We'll add the giving methods the church prefers (Zelle, CashApp, etc.)." data-es="Agregamos los métodos de ofrenda que prefiera la iglesia (Zelle, CashApp, etc.).">We'll add the giving methods the church prefers (Zelle, CashApp, etc.).</p>
+  </div>
+</section>
+
+<!-- ========================= 16. VISIT / LOCATION ========================= -->
+<section id="visit" class="py-20 md:py-24">
+  <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-10 items-stretch">
+    <div class="reveal">
+      <p class="text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Visit us" data-es="Visítanos">Visit us</p>
+      <h2 class="font-display text-3xl md:text-4xl text-navy mb-6" data-en="We'd love to welcome you" data-es="Nos encantará recibirte">We'd love to welcome you</h2>
+      <div class="space-y-5">
+        <div class="flex gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-sand grid place-items-center text-steel text-xl">📍</div>
+          <div>
+            <h3 class="font-semibold text-navy" data-en="Address" data-es="Dirección">Address</h3>
+            <p class="text-slate-600">9030 W. Little York Rd.<br>Houston, TX 77040</p>
+            <a href="https://maps.google.com/?q=9030+W+Little+York+Rd+Houston+TX+77040" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-steel font-semibold text-sm mt-1 hover:underline" data-en="Get directions →" data-es="Cómo llegar →">Get directions →</a>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-sand grid place-items-center text-steel text-xl">🕐</div>
+          <div>
+            <h3 class="font-semibold text-navy" data-en="Hours" data-es="Horarios">Hours</h3>
+            <p class="text-slate-600" data-en="Wed &amp; Sat 7–9 PM · Sun 5–7 PM" data-es="Miér. y Sáb. 7–9 PM · Dom. 5–7 PM">Wed &amp; Sat 7–9 PM · Sun 5–7 PM</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-sand grid place-items-center text-steel text-xl">📞</div>
+          <div>
+            <h3 class="font-semibold text-navy" data-en="Phone" data-es="Teléfonos">Phone</h3>
+            <p class="text-slate-600"><a href="tel:+13464930638" class="hover:text-steel">346-493-0638</a> · <a href="tel:+17138221040" class="hover:text-steel">713-822-1040</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=9030+W+Little+York+Rd+Houston+TX+77040" target="_blank" rel="noopener"
+       class="reveal d1 group relative rounded-2xl overflow-hidden ring-1 ring-navy/10 shadow-lg min-h-[280px] bg-gradient-to-br from-steel to-navy grid place-items-center text-white">
+      <div class="absolute inset-0 opacity-20" style="background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 42px)"></div>
+      <div class="relative text-center">
+        <div class="text-5xl drop-shadow">📍</div>
+        <p class="font-display text-lg mt-2" data-en="Open in Google Maps" data-es="Abrir en Google Maps">Open in Google Maps</p>
+        <p class="text-white/80 text-sm">9030 W. Little York Rd, Houston</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ========================= 17. STAY CONNECTED ========================= -->
+<section id="connected" class="py-20 md:py-24 bg-sand">
+  <div class="mx-auto max-w-2xl px-5 text-center">
+    <p class="reveal text-steel tracking-[0.3em] text-xs uppercase mb-3" data-en="Don't miss a thing" data-es="No te pierdas nada">Don't miss a thing</p>
+    <h2 class="reveal font-display text-3xl md:text-4xl text-navy mb-4" data-en="Stay connected" data-es="Mantente conectado">Stay connected</h2>
+    <p class="reveal d1 text-slate-600 mb-7" data-en="Follow us on social media and keep up with our services and events." data-es="Síguenos en redes sociales y entérate de nuestras reuniones y eventos.">Follow us on social media and keep up with our services and events.</p>
+    <form class="reveal d1 flex flex-col sm:flex-row gap-3 justify-center mb-8" data-subscribe>
+      <input id="email" type="email" required placeholder="Your email address" data-ph-en="Your email address" data-ph-es="Tu correo electrónico" class="rounded-full px-5 py-3 ring-1 ring-navy/15 bg-white w-full sm:w-72 outline-none focus:ring-2 focus:ring-steel">
+      <button class="rounded-full bg-steel hover:bg-steel-soft text-white font-semibold px-7 py-3 transition" data-en="Subscribe" data-es="Suscribirme">Subscribe</button>
+    </form>
+    <p data-subscribe-msg class="text-steel text-sm h-5 mb-6"></p>
+    <div class="reveal d2 flex justify-center gap-4">
+      <a href="#" class="w-11 h-11 rounded-full bg-navy text-white grid place-items-center hover:bg-steel transition" aria-label="Facebook"><svg width="20" height="20" fill="currentColor"><path d="M11 20v-8h2.5l.5-3H11V7c0-.9.3-1.5 1.6-1.5H14V3c-.3 0-1.3-.1-2.4-.1C9.3 2.9 8 4.2 8 6.6V9H5.5v3H8v8z"/></svg></a>
+      <a href="#" class="w-11 h-11 rounded-full bg-navy text-white grid place-items-center hover:bg-steel transition" aria-label="Instagram"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.5"/><circle cx="14" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" class="w-11 h-11 rounded-full bg-navy text-white grid place-items-center hover:bg-steel transition" aria-label="YouTube"><svg width="20" height="20" fill="currentColor"><path d="M18 6.5c-.2-1-.9-1.6-1.8-1.7C14.6 4.5 10 4.5 10 4.5s-4.6 0-6.2.3C2.9 4.9 2.2 5.5 2 6.5 1.7 8 1.7 10 1.7 10s0 2 .3 3.5c.2 1 .9 1.6 1.8 1.7 1.6.3 6.2.3 6.2.3s4.6 0 6.2-.3c.9-.1 1.6-.7 1.8-1.7.3-1.5.3-3.5.3-3.5s0-2-.3-3.5zM8.3 12.6V7.4l4.3 2.6z"/></svg></a>
+      <a href="#" class="w-11 h-11 rounded-full bg-navy text-white grid place-items-center hover:bg-steel transition" aria-label="WhatsApp"><svg width="20" height="20" fill="currentColor"><path d="M10 2a8 8 0 00-6.9 12l-1 3.6 3.7-1A8 8 0 1010 2zm0 1.6a6.4 6.4 0 11-3.3 11.9l-.3-.2-2 .5.6-2-.2-.3A6.4 6.4 0 0110 3.6zm3.6 8.1c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.1-.4 0a5.2 5.2 0 01-1.6-1 6 6 0 01-1-1.4c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.3c0-.1-.4-1-.6-1.4-.1-.3-.3-.3-.4-.3H5c-.1 0-.3 0-.5.2a1.9 1.9 0 00-.6 1.4 3.4 3.4 0 00.7 1.8 7.6 7.6 0 003 2.6c1.4.6 1.5.4 1.8.4a1.7 1.7 0 001.1-.8 1.4 1.4 0 00.1-.8c0-.1-.2-.1-.3-.2z"/></svg></a>
+    </div>
+    <p class="reveal d2 text-slate-400 text-xs mt-6" data-en="Social links activate with the church's real accounts." data-es="Los enlaces de redes se activan con las cuentas reales de la iglesia.">Social links activate with the church's real accounts.</p>
+  </div>
+</section>
+
+<!-- ========================= 18. CONTACT ========================= -->
+<section id="contact" class="py-20 md:py-24 bg-navy text-white">
+  <div class="mx-auto max-w-4xl px-5">
+    <div class="text-center mb-10">
+      <p class="reveal text-steel-light tracking-[0.3em] text-xs uppercase mb-3" data-en="We'd love to hear from you" data-es="Nos encantaría saber de ti">We'd love to hear from you</p>
+      <h2 class="reveal font-display text-3xl md:text-4xl" data-en="Write to Emerson & his family" data-es="Escríbele a Emerson y su familia">Write to Emerson &amp; his family</h2>
+      <p class="reveal d1 text-white/75 mt-3 max-w-2xl mx-auto" data-en="Emerson, his father Moses, and the whole Fortaleza family would love to hear from you. Send a message or a prayer request and it will reach us on WhatsApp." data-es="Emerson, su padre Moisés y toda la familia Fortaleza estarán felices de saber de ti. Envía un mensaje o una petición de oración y nos llegará por WhatsApp.">Emerson, his father Moses, and the whole Fortaleza family would love to hear from you. Send a message or a prayer request and it will reach us on WhatsApp.</p>
+    </div>
+    <form class="reveal d1 grid sm:grid-cols-2 gap-4" data-contact>
+      <input id="contactName" required placeholder="Your name" data-ph-en="Your name" data-ph-es="Tu nombre" class="rounded-xl px-4 py-3 bg-white/10 ring-1 ring-white/15 placeholder-white/50 outline-none focus:ring-2 focus:ring-steel-light">
+      <input id="contactFrom" type="text" placeholder="Your phone or email (optional)" data-ph-en="Your phone or email (optional)" data-ph-es="Tu teléfono o correo (opcional)" class="rounded-xl px-4 py-3 bg-white/10 ring-1 ring-white/15 placeholder-white/50 outline-none focus:ring-2 focus:ring-steel-light">
+      <textarea id="contactMsg" required rows="4" placeholder="Your message or prayer request" data-ph-en="Your message or prayer request" data-ph-es="Tu mensaje o petición de oración" class="sm:col-span-2 rounded-xl px-4 py-3 bg-white/10 ring-1 ring-white/15 placeholder-white/50 outline-none focus:ring-2 focus:ring-steel-light"></textarea>
+      <button class="sm:col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold px-7 py-3 transition" data-en="Send on WhatsApp" data-es="Enviar por WhatsApp">
+        <svg width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-6.9 12l-1 3.6 3.7-1A8 8 0 1010 2zm0 1.6a6.4 6.4 0 11-3.3 11.9l-.3-.2-2 .5.6-2-.2-.3A6.4 6.4 0 0110 3.6zm3.6 8.1c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.1-.4 0a5.2 5.2 0 01-1.6-1 6 6 0 01-1-1.4c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.3c0-.1-.4-1-.6-1.4-.1-.3-.3-.3-.4-.3H5c-.1 0-.3 0-.5.2a1.9 1.9 0 00-.6 1.4 3.4 3.4 0 00.7 1.8 7.6 7.6 0 003 2.6c1.4.6 1.5.4 1.8.4a1.7 1.7 0 001.1-.8 1.4 1.4 0 00.1-.8c0-.1-.2-.1-.3-.2z"/></svg>
+        <span data-en="Send on WhatsApp" data-es="Enviar por WhatsApp">Send on WhatsApp</span>
+      </button>
+    </form>
+    <div data-contact-msg class="text-center mt-5 min-h-[48px]"></div>
+    <div class="reveal d2 mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
+      <a href="https://wa.me/13464930638" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full ring-1 ring-white/25 hover:bg-white/10 px-5 py-2.5 transition">💬 WhatsApp 346-493-0638</a>
+      <a href="tel:+13464930638" class="inline-flex items-center gap-2 rounded-full ring-1 ring-white/25 hover:bg-white/10 px-5 py-2.5 transition">📞 346-493-0638</a>
+      <a href="tel:+17138221040" class="inline-flex items-center gap-2 rounded-full ring-1 ring-white/25 hover:bg-white/10 px-5 py-2.5 transition">📞 713-822-1040</a>
+    </div>
+    <p class="reveal d2 text-center text-white/45 text-xs mt-5" data-en="Messages open in WhatsApp to the church number. A full member sign-in/account can be added later with a hosting plan." data-es="Los mensajes se abren en WhatsApp al número de la iglesia. Más adelante se puede agregar un inicio de sesión / cuenta de miembros con un plan de hosting.">Messages open in WhatsApp to the church number. A full member sign-in/account can be added later with a hosting plan.</p>
+  </div>
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="bg-navy-night text-white/70">
+  <div class="mx-auto max-w-6xl px-5 py-14 grid md:grid-cols-3 gap-10">
+    <div>
+      <div class="flex items-center gap-2.5 text-white mb-3">
+        <img src="img/logo.png" alt="Fortaleza" class="w-9 h-9 rounded-full object-cover ring-1 ring-steel-light/40 bg-navy-deep">
+        <span class="font-display font-semibold tracking-wide">Fortaleza</span>
+      </div>
+      <p class="text-sm leading-relaxed" data-en="Ministerio Cristiano Fortaleza · A church for the whole family in Houston, TX." data-es="Ministerio Cristiano Fortaleza · Una iglesia para toda la familia en Houston, TX.">Ministerio Cristiano Fortaleza · A church for the whole family in Houston, TX.</p>
+      <p class="font-serif italic text-steel-light mt-3">Mateo 11:12</p>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider" data-en="Explore" data-es="Explora">Explore</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#welcome" class="hover:text-white" data-en="Welcome" data-es="Bienvenida">Welcome</a></li>
+        <li><a href="#beliefs" class="hover:text-white" data-en="What we believe" data-es="En qué creemos">What we believe</a></li>
+        <li><a href="#times" class="hover:text-white" data-en="Service times" data-es="Horarios">Service times</a></li>
+        <li><a href="#ministries" class="hover:text-white" data-en="Ministries" data-es="Ministerios">Ministries</a></li>
+        <li><a href="#visit" class="hover:text-white" data-en="Visit us" data-es="Visítanos">Visit us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider" data-en="Contact" data-es="Contacto">Contact</h4>
+      <ul class="space-y-2 text-sm">
+        <li>9030 W. Little York Rd.<br>Houston, TX 77040</li>
+        <li><a href="tel:+13464930638" class="hover:text-white">346-493-0638</a></li>
+        <li><a href="tel:+17138221040" class="hover:text-white">713-822-1040</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-6xl px-5 py-5 text-center text-xs text-white/50">
+      © <span data-year></span> Ministerio Cristiano Fortaleza · <span data-en="Made with faith 🙏" data-es="Hecho con fe 🙏">Made with faith 🙏</span>
+    </div>
+  </div>
+</footer>
+
+<!-- back to top -->
+<button id="toTop" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-steel hover:bg-steel-soft text-white shadow-lg shadow-black/30 grid place-items-center" aria-label="Back to top">
+  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 17V6M6 11l5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+  document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
+
+  // ---- countdown to Grand Opening (Jan 2, 2026, 00:00 Central/CST = 06:00 UTC) ----
+  (function(){
+    const target = new Date('2027-01-02T00:00:00-06:00').getTime();
+    const box = document.querySelector('[data-countdown]');
+    const done = document.querySelector('[data-countdown-done]');
+    const set = (k,v)=>{const el=document.querySelector('[data-cd="'+k+'"]'); if(el) el.textContent=String(v).padStart(2,'0');};
+    let timer;
+    function tick(){
+      const diff = target - Date.now();
+      if(diff<=0){ if(box) box.classList.add('hidden'); if(done) done.classList.remove('hidden'); if(timer) clearInterval(timer); return; }
+      const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
+      set('days',d); set('hours',h); set('minutes',m); set('seconds',s);
+    }
+    timer=setInterval(tick,1000); tick();
+  })();
+
+  // ---- back to top ----
+  const toTop=document.getElementById('toTop');
+  addEventListener('scroll',()=>{ toTop.classList.toggle('show', window.scrollY>600); },{passive:true});
+  toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // ---- active section highlight in nav ----
+  (function(){
+    const links=[...document.querySelectorAll('nav .nav-link')];
+    const map=new Map();
+    links.forEach(a=>{const id=a.getAttribute('href').slice(1); const sec=document.getElementById(id); if(sec) map.set(sec,a);});
+    const spy=new IntersectionObserver((es)=>{
+      es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('nav-active')); const a=map.get(e.target); if(a) a.classList.add('nav-active'); } });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    map.forEach((a,sec)=>spy.observe(sec));
+  })();
+
+  // ---- i18n (English default, Spanish toggle) ----
+  const titles = { en:'Fortaleza Christian Ministry', es:'Ministerio Cristiano Fortaleza' };
+  function applyLang(lang){
+    document.documentElement.lang = lang;
+    document.title = titles[lang] || titles.en;
+    document.querySelectorAll('[data-'+lang+']').forEach(el=>{ el.innerHTML = el.getAttribute('data-'+lang); });
+    document.querySelectorAll('[data-ph-'+lang+']').forEach(el=>{ el.setAttribute('placeholder', el.getAttribute('data-ph-'+lang)); });
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    try{ localStorage.setItem('fortaleza-lang', lang); }catch(e){}
+  }
+  let saved='en';
+  try{ saved = localStorage.getItem('fortaleza-lang') || 'en'; }catch(e){}
+  applyLang(saved);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+  // ---- scroll reveal ----
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+  // ---- sticky nav bg ----
+  const nav=document.querySelector('[data-nav]');
+  const onScroll=()=>{ if(window.scrollY>40){nav.classList.add('bg-navy-deep/90','backdrop-blur','shadow-lg','shadow-black/20');}else{nav.classList.remove('bg-navy-deep/90','backdrop-blur','shadow-lg','shadow-black/20');} };
+  onScroll(); addEventListener('scroll',onScroll,{passive:true});
+
+  // ---- mobile menu ----
+  const mb=document.querySelector('[data-menu-btn]'), menu=document.querySelector('[data-menu]');
+  mb.addEventListener('click',()=>menu.classList.toggle('hidden'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.add('hidden')));
+
+  // ---- forms (no backend) ----
+  const sub=document.querySelector('[data-subscribe]');
+  sub.addEventListener('submit',e=>{e.preventDefault();const es=document.documentElement.lang==='es';document.querySelector('[data-subscribe-msg]').textContent=es?'¡Gracias! Te mantendremos informado. 🙏':'Thank you! We\'ll keep you posted. 🙏';sub.reset();});
+  const con=document.querySelector('[data-contact]');
+  con.addEventListener('submit',e=>{
+    e.preventDefault();
+    const es=document.documentElement.lang==='es';
+    const name=(document.getElementById('contactName').value||'').trim();
+    const from=(document.getElementById('contactFrom').value||'').trim();
+    const msg=(document.getElementById('contactMsg').value||'').trim();
+    const intro=es?('Hola, soy '+name+(from?' ('+from+')':'')+'. '):('Hello, I am '+name+(from?' ('+from+')':'')+'. ');
+    const url='https://wa.me/13464930638?text='+encodeURIComponent(intro+msg);
+    const box=document.querySelector('[data-contact-msg]');
+    box.innerHTML='';
+    const a=document.createElement('a');
+    a.href=url; a.target='_blank'; a.rel='noopener';
+    a.className='inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold px-6 py-3 transition shadow-lg shadow-black/20';
+    a.textContent=es?'Toca aquí para abrir WhatsApp ✅':'Tap here to open WhatsApp ✅';
+    const hint=document.createElement('p');
+    hint.className='text-white/70 text-sm mt-3';
+    hint.textContent=es?'Tu mensaje está listo — se abrirá en WhatsApp para enviarlo.':'Your message is ready — it will open in WhatsApp to send.';
+    box.appendChild(a); box.appendChild(hint);
+    try{ window.open(url,'_blank','noopener'); }catch(_){}
+  });
+</script>
+</body>
+</html>
